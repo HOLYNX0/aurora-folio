@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="aurora-folio">
+  <defs>
+    <linearGradient id="af-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171233"/>
+      <stop offset=".55" stop-color="#0d0a1c"/>
+      <stop offset="1" stop-color="#07060e"/>
+    </linearGradient>
+    <linearGradient id="af-ribbon1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".5" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="af-ribbon2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="af-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="af-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="af-amb" cx=".3" cy=".2" r=".85">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="af-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="af-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="af-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="af-clip"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#af-clip)">
+    <rect width="512" height="512" fill="url(#af-bg)"/>
+    <rect width="512" height="512" fill="url(#af-amb)"/>
+
+    <!-- aurora ribbons, blurred, sitting behind the glass slab -->
+    <g filter="url(#af-soft)" opacity=".95">
+      <path d="M-40 232 C 96 120, 190 300, 306 186 S 470 96, 566 168" stroke="url(#af-ribbon1)" stroke-width="54" fill="none" stroke-linecap="round"/>
+      <path d="M-30 348 C 110 268, 214 402, 330 300 S 486 236, 560 288" stroke="url(#af-ribbon2)" stroke-width="34" fill="none" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g filter="url(#af-glow)" opacity=".5">
+      <path d="M-40 232 C 96 120, 190 300, 306 186 S 470 96, 566 168" stroke="#c4b5fd" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- contact shadow under the slab -->
+    <ellipse cx="256" cy="392" rx="150" ry="34" fill="#05040c" opacity=".65" filter="url(#af-shadow)"/>
+
+    <!-- isometric frosted slab: top face -->
+    <g transform="matrix(0.866,0.5,-0.866,0.5,256,168)">
+      <rect x="-124" y="-124" width="248" height="248" rx="26" fill="url(#af-glass)"/>
+      <rect x="-124" y="-124" width="248" height="248" rx="26" fill="none" stroke="url(#af-edge)" stroke-width="3"/>
+
+      <!-- portfolio wireframe drawn on the glass -->
+      <rect x="-92" y="-92" width="184" height="26" rx="13" fill="#ffffff" opacity=".88"/>
+      <rect x="-92" y="-48" width="120" height="14" rx="7" fill="#ffffff" opacity=".55"/>
+      <rect x="-92" y="-4" width="82" height="82" rx="16" fill="#c4b5fd" opacity=".85"/>
+      <rect x="4" y="-4" width="82" height="82" rx="16" fill="#67e8f9" opacity=".72"/>
+      <rect x="-92" y="92" width="178" height="14" rx="7" fill="#ffffff" opacity=".45"/>
+    </g>
+
+    <!-- slab thickness, left and right faces -->
+    <g opacity=".92">
+      <path d="M256 383 L41 259 L41 231 L256 355 Z" fill="#2a2350" opacity=".85"/>
+      <path d="M256 383 L471 259 L471 231 L256 355 Z" fill="#191238" opacity=".9"/>
+      <path d="M256 383 L41 259 L41 231 L256 355 Z" fill="none" stroke="#a78bfa" stroke-width="2" opacity=".45"/>
+      <path d="M256 383 L471 259 L471 231 L256 355 Z" fill="none" stroke="#7c3aed" stroke-width="2" opacity=".35"/>
+    </g>
+
+    <!-- neon rim light catching the leading edge -->
+    <path d="M41 231 L256 107 L471 231" fill="none" stroke="#e9d5ff" stroke-width="3.5" opacity=".8"/>
+    <path d="M41 231 L256 107 L471 231" fill="none" stroke="#a855f7" stroke-width="9" opacity=".35" filter="url(#af-glow)"/>
+
+    <!-- top gloss on the squircle itself -->
+    <path d="M0 0 H512 V150 C 380 214, 130 214, 0 150 Z" fill="#ffffff" opacity=".05"/>
+    <rect width="512" height="512" rx="116" fill="none" stroke="#ffffff" stroke-width="2" opacity=".12"/>
+  </g>
+</svg>
