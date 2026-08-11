@@ -6,7 +6,7 @@
     "blurb": "Double-entry bookkeeping over a plain-text journal, with a terminal UI for reconciliation. Written after a spreadsheet ate three months of invoices.",
     "tags": ["Go", "SQLite", "TUI"],
     "accent": "#818cf8",
-    "repo": "https://github.com/ghassane/ledgerline"
+    "repo": "https://github.com/NXHOLY/ledgerline"
   },
   {
     "name": "Tessera",
@@ -15,8 +15,8 @@
     "blurb": "Photo mosaic builder that never uploads anything. The tile matcher is Rust compiled to WebAssembly; a 4000-tile mosaic takes about six seconds on a laptop.",
     "tags": ["Rust", "WebAssembly", "Canvas"],
     "accent": "#c084fc",
-    "repo": "https://github.com/ghassane/tessera",
-    "demo": "https://ghassane.github.io/tessera/"
+    "repo": "https://github.com/NXHOLY/tessera",
+    "demo": "https://NXHOLY.github.io/tessera/"
   },
   {
     "name": "Driftwood",
@@ -25,8 +25,8 @@
     "blurb": "Notes that sync between devices without a server round trip in the way. CRDT merges under the hood, IndexedDB on top, and a sync server small enough to read in one sitting.",
     "tags": ["TypeScript", "CRDT", "IndexedDB"],
     "accent": "#38bdf8",
-    "repo": "https://github.com/ghassane/driftwood",
-    "demo": "https://ghassane.github.io/driftwood/"
+    "repo": "https://github.com/NXHOLY/driftwood",
+    "demo": "https://NXHOLY.github.io/driftwood/"
   },
   {
     "name": "Slowpoke",
@@ -35,7 +35,7 @@
     "blurb": "Reads a Postgres slow query log and writes one self-contained HTML report: normalised statements, time buckets, and the index it thinks you are missing.",
     "tags": ["Python", "Postgres"],
     "accent": "#f472b6",
-    "repo": "https://github.com/ghassane/slowpoke"
+    "repo": "https://github.com/NXHOLY/slowpoke"
   },
   {
     "name": "Transit Atlas",
@@ -44,8 +44,8 @@
     "blurb": "Live bus positions for Lisbon drawn from the city GTFS-RT feed. Mostly an excuse to learn how much you can do with vector tiles and one small worker.",
     "tags": ["MapLibre", "GTFS-RT", "Cloudflare Workers"],
     "accent": "#34d399",
-    "repo": "https://github.com/ghassane/transit-atlas",
-    "demo": "https://ghassane.github.io/transit-atlas/"
+    "repo": "https://github.com/NXHOLY/transit-atlas",
+    "demo": "https://NXHOLY.github.io/transit-atlas/"
   },
   {
     "name": "Pocketwatch",
@@ -54,6 +54,6 @@
     "blurb": "An e-ink desk display for the next train, the weather, and whatever is on fire in CI. Runs off an ESP32 and lasts around five weeks per charge.",
     "tags": ["C++", "ESP32", "E-ink"],
     "accent": "#fbbf24",
-    "repo": "https://github.com/ghassane/pocketwatch"
+    "repo": "https://github.com/NXHOLY/pocketwatch"
   }
 ]
