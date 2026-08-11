@@ -1,0 +1,18 @@
+# os
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# nothing here needs npm, but people add it anyway
+node_modules/
+package-lock.json
+
+# local
+.env
+.env.local
+*.log
+.cache/
