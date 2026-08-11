@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Rae Nakamura — interface engineer</title>
+    <meta
+      name="description"
+      content="Interface engineer working on design systems, performance budgets and the boring parts of the front end. Selected work, experience and contact details."
+    />
+    <link rel="canonical" href="https://ghassane.github.io/aurora-folio/" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0b12" data-theme-color />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rae Nakamura" />
+    <meta property="og:title" content="Rae Nakamura — interface engineer" />
+    <meta
+      property="og:description"
+      content="Interface engineer working on design systems, performance budgets and the boring parts of the front end."
+    />
+    <meta property="og:url" content="https://ghassane.github.io/aurora-folio/" />
+    <meta
+      property="og:image"
+      content="https://ghassane.github.io/aurora-folio/assets/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aurora Folio — a dark portfolio template" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rae Nakamura — interface engineer" />
+    <meta
+      name="twitter:description"
+      content="Interface engineer working on design systems, performance budgets and the boring parts of the front end."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ghassane.github.io/aurora-folio/assets/og.png"
+    />
+
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link rel="stylesheet" href="assets/css/reset.css" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <script>
+      // runs before first paint so the stored theme never flashes
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = localStorage.getItem('aurora-folio:theme');
+          var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var choice = saved === 'light' || saved === 'dark';
+          root.dataset.theme = choice ? saved : light ? 'light' : 'dark';
+        } catch (err) {
+          root.dataset.theme = 'dark';
+        }
+        root.classList.add('js');
+        // if the modules never boot (file:// blocks them in chrome and firefox)
+        // drop the gate again so no content is left hidden, and say why
+        setTimeout(function () {
+          if ('booted' in root.dataset) return;
+          root.classList.remove('js');
+          var status = document.getElementById('work-status');
+          if (status) {
+            status.textContent =
+              'The project list is rendered by ES modules, which browsers refuse to ' +
+              'load from a file:// URL. Serve the folder over http and it will appear.';
+          }
+        }, 1500);
+      })();
+    </script>
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora__layer aurora__layer--one"></div>
+      <div class="aurora__layer aurora__layer--two"></div>
+      <div class="aurora__layer aurora__layer--three"></div>
+      <canvas class="aurora__canvas" id="aurora-canvas" width="1" height="1"></canvas>
+      <div class="aurora__veil"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="assets/logo.svg" alt="" width="28" height="28" />
+          <span class="brand__name">Rae Nakamura</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#work">Work</a></li>
+            <li><a class="nav__link" href="#experience">Experience</a></li>
+            <li><a class="nav__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button
+            class="icon-button"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to light theme"
+            title="Switch to light theme"
+          >
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.2" />
+              <path
+                d="M12 2.4v2.6M12 19v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.4 12H5M19 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"
+              />
+            </svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z" />
+            </svg>
+          </button>
+
+          <button
+            class="icon-button nav-toggle"
+            type="button"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="nav-list"
+            aria-label="Open menu"
+          >
+            <svg class="icon icon--bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero__inner">
+          <p class="hero__eyebrow" data-reveal>Lisbon, WET/WEST — open to contract work from March</p>
+          <h1 class="hero__title" id="hero-title" data-reveal>
+            I build interfaces that are still <span class="grad">fast</span> a year after launch.
+          </h1>
+          <p class="hero__lede" data-reveal>
+            Nine years on product teams, most of it spent on design systems, rendering performance
+            and the unglamorous parts of the front end: forms, tables, empty states, error paths.
+            I like problems where the constraint is real.
+          </p>
+          <div class="hero__actions" data-reveal>
+            <a class="button button--primary" href="#work">See selected work</a>
+            <a class="button" href="#contact">Get in touch</a>
+          </div>
+          <dl class="hero__stats" data-reveal>
+            <div class="hero__stat">
+              <dt>Shipping since</dt>
+              <dd>2016</dd>
+            </div>
+            <div class="hero__stat">
+              <dt>Design systems built</dt>
+              <dd>4</dd>
+            </div>
+            <div class="hero__stat">
+              <dt>Preferred bundle budget</dt>
+              <dd>90&nbsp;kB</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <p class="section__kicker">01 — About</p>
+            <h2 class="section__title" id="about-title">Short version</h2>
+          </header>
+
+          <div class="about">
+            <div class="prose" data-reveal>
+              <p>
+                I started out doing WordPress themes for a small agency in Porto and never quite lost
+                the habit of shipping things that work without a toolchain. These days I spend most
+                of my time inside component libraries: writing the primitives, arguing about token
+                names, and deleting the third variant of a button that nobody uses.
+              </p>
+              <p>
+                The work I am proudest of is usually invisible. A checkout that stopped dropping
+                keyboard users. A table that renders 12,000 rows without a virtual list because the
+                data was reshaped instead. I care about the boring measurable stuff, and I would
+                rather cut a feature than ship one that only works on a fast laptop.
+              </p>
+              <p>
+                Outside work I fix bicycles badly, run a small Mastodon instance for former
+                colleagues, and read more about typography than is strictly useful.
+              </p>
+            </div>
+
+            <aside class="toolbox" data-reveal aria-labelledby="toolbox-title">
+              <h3 class="toolbox__title" id="toolbox-title">Reach for first</h3>
+              <ul class="toolbox__list">
+                <li>TypeScript, but only where types earn their keep</li>
+                <li>Plain CSS with custom properties; Sass when a codebase already has it</li>
+                <li>Web components for cross-framework primitives</li>
+                <li>Playwright over unit tests for anything user visible</li>
+                <li>Postgres, and a very long time before adding a second datastore</li>
+                <li>Figma, mostly to read specs rather than draw them</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <p class="section__kicker">02 — Work</p>
+            <h2 class="section__title" id="work-title">Selected work</h2>
+            <p class="section__intro">
+              Six side projects and client pieces that are safe to talk about publicly. Everything
+              here shipped and most of it is still running.
+            </p>
+          </header>
+
+          <div class="work">
+            <p class="work__status" id="work-status" role="status">Loading projects…</p>
+            <ul class="cards" id="work-grid"></ul>
+            <noscript>
+              <p class="work__status">
+                The project list is rendered from
+                <a href="data/projects.json">data/projects.json</a> with JavaScript. Open that file
+                to read it directly.
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <p class="section__kicker">03 — Experience</p>
+            <h2 class="section__title" id="experience-title">Where I have worked</h2>
+          </header>
+
+          <ol class="timeline">
+            <li class="timeline__item" data-reveal>
+              <p class="timeline__when"><time datetime="2022">2022</time> — present</p>
+              <h3 class="timeline__role">
+                Staff front-end engineer <span class="timeline__org">· Brightpier</span>
+              </h3>
+              <p class="timeline__body">
+                Own the design system used by six product teams. Moved it off a bespoke CSS-in-JS
+                runtime and cut median interaction latency on the dashboard from 210&nbsp;ms to
+                under 60&nbsp;ms. Run the weekly accessibility clinic.
+              </p>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <p class="timeline__when">
+                <time datetime="2019">2019</time> — <time datetime="2022">2022</time>
+              </p>
+              <h3 class="timeline__role">
+                Senior front-end engineer <span class="timeline__org">· Novena Health</span>
+              </h3>
+              <p class="timeline__body">
+                Patient-facing booking flows under real regulatory constraints. Rebuilt the
+                appointment picker so it worked on a five-year-old Android phone over 3G, which
+                turned out to be most of our traffic.
+              </p>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <p class="timeline__when">
+                <time datetime="2017">2017</time> — <time datetime="2019">2019</time>
+              </p>
+              <h3 class="timeline__role">
+                Front-end engineer <span class="timeline__org">· Carto Labs</span>
+              </h3>
+              <p class="timeline__body">
+                Map-heavy internal tooling for logistics planners. Learned to profile canvas
+                rendering properly, and that planners will always want one more column.
+              </p>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <p class="timeline__when">
+                <time datetime="2016">2016</time> — <time datetime="2017">2017</time>
+              </p>
+              <h3 class="timeline__role">
+                Web developer <span class="timeline__org">· Estúdio Ramal</span>
+              </h3>
+              <p class="timeline__body">
+                Agency work: themes, landing pages, the occasional print-to-web rescue job. Roughly
+                forty sites in eighteen months, which is a good way to learn what breaks.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <header class="section__head" data-reveal>
+            <p class="section__kicker">04 — Contact</p>
+            <h2 class="section__title" id="contact-title">Say hello</h2>
+            <p class="section__intro">
+              Best reached by email. I answer most things within a day or two, and I will tell you
+              honestly if a project is not a good fit.
+            </p>
+          </header>
+
+          <div class="contact" data-reveal>
+            <a class="button button--primary" href="mailto:hello@example.com">hello@example.com</a>
+            <ul class="contact__links">
+              <li>
+                <a href="https://github.com/ghassane" rel="me noopener">GitHub</a>
+              </li>
+              <li>
+                <a href="https://fosstodon.org/@example" rel="me noopener">Mastodon</a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/example/" rel="me noopener">LinkedIn</a>
+              </li>
+              <li><a href="assets/logo.svg" download>Press kit</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__note">
+          Built with three CSS files and no build step. Source on
+          <a href="https://github.com/ghassane/aurora-folio">GitHub</a>.
+        </p>
+        <p class="site-footer__meta">
+          <span>&copy; <span data-year>2026</span> Rae Nakamura</span>
+          <a class="site-footer__top" href="#top">Back to top</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
