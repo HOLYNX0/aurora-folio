@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Not found — Rae Nakamura</title>
+    <meta name="description" content="That page does not exist." />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0b12" data-theme-color />
+
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+
+    <!-- paths are relative on purpose so the file also opens from disk. github
+         pages serves this for any missing url, so a deep path like /a/b/c will
+         lose the stylesheet. the site is one page, so that is rare enough. -->
+    <link rel="stylesheet" href="assets/css/reset.css" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var saved = localStorage.getItem('aurora-folio:theme');
+          var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var choice = saved === 'light' || saved === 'dark';
+          root.dataset.theme = choice ? saved : light ? 'light' : 'dark';
+        } catch (err) {
+          root.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <div class="aurora__layer aurora__layer--one"></div>
+      <div class="aurora__layer aurora__layer--two"></div>
+      <div class="aurora__veil"></div>
+    </div>
+
+    <main class="error-page" id="main">
+      <div class="wrap error-page__inner">
+        <p class="error-page__code">404</p>
+        <h1 class="error-page__title">Nothing lives here.</h1>
+        <p class="error-page__body">
+          The link is wrong, or something moved and I forgot to leave a redirect. The work and
+          contact details are all on the front page.
+        </p>
+        <p>
+          <a class="button button--primary" href="./">Back to the start</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
