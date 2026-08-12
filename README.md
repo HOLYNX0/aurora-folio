@@ -2,7 +2,7 @@
   <img src="assets/logo.svg" width="76" alt="">
   <h1>aurora-folio</h1>
   <p>A dark portfolio template: three stylesheets, six ES modules, no build step.</p>
-  <p><a href="https://NXHOLY.github.io/aurora-folio/">Live demo</a></p>
+  <p><a href="https://HOLYNX0.github.io/aurora-folio/">Live demo</a></p>
 </div>
 
 ## Quick start
